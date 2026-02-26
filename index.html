@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Kira Archives | Death Note Encyclopedia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Homemade+Apple&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --void-black: #0a0a0a;
+            --blood-red: #8B0000;
+            --bone-white: #E8E4D9;
+            --shinigami-grey: #1a1a1a;
+            --Ls-blue: #4A90A4;
+            --eye-red: #FF0000;
+            --paper-cream: #F5F0E6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Crimson Text', Georgia, serif;
+            background-color: var(--void-black);
+            color: var(--bone-white);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--void-black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--blood-red);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a50000;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.9) 100%);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--blood-red);
+        }
+
+        .logo {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            color: var(--blood-red);
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--bone-white);
+            text-decoration: none;
+            font-family: 'Crimson Text', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--blood-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--blood-red);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center, #1a0a0a 0%, var(--void-black) 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(139,0,0,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(139,0,0,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(139,0,0,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+            animation: grain 8s steps(10) infinite;
+        }
+
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(3rem, 10vw, 8rem);
+            color: var(--blood-red);
+            text-shadow: 0 0 50px rgba(139, 0, 0, 0.5), 0 0 100px rgba(139, 0, 0, 0.3);
+            letter-spacing: 10px;
+            margin-bottom: 1rem;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 50px rgba(139, 0, 0, 0.5), 0 0 100px rgba(139, 0, 0, 0.3); }
+            50% { text-shadow: 0 0 80px rgba(139, 0, 0, 0.8), 0 0 150px rgba(139, 0, 0, 0.5); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Homemade Apple', cursive;
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            color: var(--bone-white);
+            opacity: 0.8;
+            letter-spacing: 5px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid var(--blood-red);
+            border-bottom: 2px solid var(--blood-red);
+            transform: rotate(45deg);
+            animation: scrollBounce 2s infinite;
+        }
+
+        @keyframes scrollBounce {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        /* Falling Apple Animation */
+        .falling-apple {
+            position: absolute;
+            font-size: 3rem;
+            animation: fall 3s ease-in forwards;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 1;
+                transform: translateY(-100px) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--blood-red);
+            letter-spacing: 5px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), transparent);
+        }
+
+        /* Characters Section */
+        #characters {
+            background: linear-gradient(180deg, var(--void-black) 0%, #0f0505 100%);
+        }
+
+        .character-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--blood-red);
+            color: var(--bone-white);
+            padding: 0.8rem 2rem;
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--blood-red);
+            color: var(--void-black);
+        }
+
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .character-card {
+            background: var(--shinigami-grey);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(139, 0, 0, 0.3);
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 0, 0, 0.3);
+            border-color: var(--blood-red);
+        }
+
+        .character-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+
+        .character-card:hover .character-image {
+            filter: brightness(0.7) sepia(20%) hue-rotate(-10deg);
+        }
+
+        .character-info {
+            padding: 1.5rem;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(10, 10, 10, 0.95));
+            transform: translateY(60px);
+            transition: all 0.4s ease;
+        }
+
+        .character-card:hover .character-info {
+            transform: translateY(0);
+        }
+
+        .character-name {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            color: var(--blood-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .character-role {
+            font-size: 0.9rem;
+            color: var(--Ls-blue);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .shinigami-eyes {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            color: var(--eye-red);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-align: center;
+            text-shadow: 0 0 10px var(--eye-red);
+            pointer-events: none;
+        }
+
+        .character-card:hover .shinigami-eyes {
+            opacity: 1;
+            animation: blink 0.5s ease infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Story Section */
+        #story {
+            background: var(--void-black);
+            position: relative;
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, var(--blood-red), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            transform: translateX(50px);
+        }
+
+        .timeline-item:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--shinigami-grey);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--blood-red);
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 4px solid var(--blood-red);
+        }
+
+        .timeline-date {
+            position: absolute;
+            top: -10px;
+            background: var(--blood-red);
+            color: var(--void-black);
+            padding: 0.3rem 1rem;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .timeline-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.3rem;
+            color: var(--blood-red);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .timeline-description {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--blood-red);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--blood-red);
+        }
+
+        /* Rules Section */
+        #rules {
+            background: linear-gradient(180deg, #0f0505 0%, var(--void-black) 100%);
+            position: relative;
+        }
+
+        .rules-container {
+            max-width: 900px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .rule-book {
+            background: #0d0d0d;
+            border-radius: 10px;
+            padding: 3rem;
+            min-height: 500px;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 0 100px rgba(139, 0, 0, 0.1);
+            border: 2px solid #1a1a1a;
+        }
+
+        .rule-book::before {
+            content: 'DEATH NOTE';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            color: var(--blood-red);
+            letter-spacing: 10px;
+            text-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+        }
+
+        .rule-page {
+            display: none;
+            animation: pageFlip 0.6s ease;
+        }
+
+        .rule-page.active {
+            display: block;
+        }
+
+        @keyframes pageFlip {
+            from {
+                opacity: 0;
+                transform: rotateY(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: rotateY(0);
+            }
+        }
+
+        .rule-category {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.8rem;
+            color: var(--bone-white);
+            margin: 2rem 0 1.5rem;
+            text-align: center;
+            letter-spacing: 3px;
+        }
+
+        .rule-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--Ls-blue);
+            border-radius: 0 5px 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .rule-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-left-color: var(--blood-red);
+        }
+
+        .rule-number {
+            color: var(--Ls-blue);
+            font-weight: bold;
+            margin-right: 10px;
+            font-family: 'Cinzel Decorative', cursive;
+        }
+
+        .rule-text {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .rule-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .rule-nav button {
+            background: var(--blood-red);
+            border: none;
+            color: var(--bone-white);
+            padding: 1rem 2rem;
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .rule-nav button:hover {
+            background: #a50000;
+            transform: scale(1.05);
+        }
+
+        /* Shinigami Section */
+        #shinigami {
+            background: var(--void-black);
+        }
+
+        .shinigami-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .shinigami-card {
+            background: linear-gradient(180deg, var(--shinigami-grey) 0%, #0d0d0d 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(139, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .shinigami-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(139, 0, 0, 0.3);
+            border-color: var(--blood-red);
+        }
+
+        .shinigami-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--blood-red);
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+        }
+
+        .shinigami-name {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.8rem;
+            color: var(--blood-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .shinigami-title {
+            color: var(--Ls-blue);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .shinigami-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .shinigami-ability {
+            display: inline-block;
+            background: rgba(139, 0, 0, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--bone-white);
+            border: 1px solid var(--blood-red);
+        }
+
+        /* Gallery Section */
+        #gallery {
+            background: linear-gradient(180deg, var(--void-black) 0%, #0f0505 100%);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            aspect-ratio: 16/9;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2);
+            filter: brightness(0.5);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: rgba(139, 0, 0, 0.3);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-icon {
+            font-size: 3rem;
+            color: var(--bone-white);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 3px solid var(--blood-red);
+            position: relative;
+        }
+
+        .easter-egg-section {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            padding: 2rem;
+            background: var(--shinigami-grey);
+            border-radius: 10px;
+            border: 2px solid var(--blood-red);
+        }
+
+        .easter-egg-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            color: var(--blood-red);
+            margin-bottom: 1.5rem;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 1rem;
+            background: #0d0d0d;
+            border: 2px solid #1a1a1a;
+            color: var(--bone-white);
+            font-family: 'Homemade Apple', cursive;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: var(--blood-red);
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.3);
+        }
+
+        .submit-btn {
+            background: var(--blood-red);
+            border: none;
+            color: var(--bone-white);
+            padding: 1rem 3rem;
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .submit-btn:hover {
+            background: #a50000;
+            transform: scale(1.05);
+        }
+
+        .death-result {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(139, 0, 0, 0.3);
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .death-result.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .death-result h3 {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--eye-red);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-credits {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 2rem;
+        }
+
+        .footer-credits a {
+            color: var(--Ls-blue);
+            text-decoration: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--shinigami-grey);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid var(--blood-red);
+            animation: modalSlideIn 0.4s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--bone-white);
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--blood-red);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-name {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 2.5rem;
+            color: var(--blood-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-role {
+            color: var(--Ls-blue);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-bio {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            color: var(--blood-red);
+        }
+
+        /* Hidden Apple Easter Egg */
+        .hidden-apple {
+            position: fixed;
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1500;
+            animation: floatApple 3s ease-in-out infinite;
+        }
+
+        .hidden-apple.show {
+            opacity: 1;
+        }
+
+        .hidden-apple:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes floatApple {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                letter-spacing: 5px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item, .timeline-item:nth-child(even) {
+                flex-direction: column;
+                transform: translateX(-30px);
+            }
+
+            .timeline-item.visible, .timeline-item:nth-child(even).visible {
+                transform: translateX(0);
+            }
+
+            .timeline-content, .timeline-item:nth-child(even) .timeline-content {
+                width: 100%;
+                border-left: 4px solid var(--blood-red);
+                border-right: none;
+            }
+
+            .timeline-marker {
+                left: 20px;
+            }
+
+            .modal-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--void-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-text {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 2rem;
+            color: var(--blood-red);
+            animation: loadingPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-text">Opening the Death Note...</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <a href="#" class="logo">KIRA</a>
+        <ul class="nav-links">
+            <li><a href="#characters">Characters</a></li>
+            <li><a href="#story">Story</a></li>
+            <li><a href="#rules">Rules</a></li>
+            <li><a href="#shinigami">Shinigami</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>DEATH NOTE</h1>
+            <p class="hero-subtitle">The Kira Archives</p>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters">
+        <h2 class="section-title">Characters</h2>
+
+        <div class="character-filter">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="human">Humans</button>
+            <button class="filter-btn" data-filter="shinigami">Shinigami</button>
+            <button class="filter-btn" data-filter="taskforce">Task Force</button>
+        </div>
+
+        <div class="characters-grid">
+            <!-- Light Yagami -->
+            <div class="character-card" data-category="human" data-name="light">
+                <div class="shinigami-eyes">
+                    Light Yagami<br>
+                    <small>Lifespan: 39 years remaining</small>
+                </div>
+                <img src="imgs/light-yagami-death-note-anime-portrait.jpg" alt="Light Yagami" class="character-image">
+                <div class="character-info">
+                    <h3 class="character-name">Light Yagami</h3>
+                    <p class="character-role">Kira / Main Protagonist</p>
+                </div>
+            </div>
+
+            <!-- L -->
+            <div class="character-card" data-category="human" data-name="l">
+                <div class="shinigami-eyes">
+                    L Lawliet<br>
+                    <small>Lifespan: 24 years remaining</small>
+                </div>
+                <img src="imgs/l_lawliet_death_note_anime_character_portrait.jpg" alt="L" class="character-image">
+                <div class="character-info">
+                    <h3 class="character-name">L Lawliet</h3>
+                    <p class="character-role">World's Greatest Detective</p>
+                </div>
+            </div>
+
+            <!-- Ryuk -->
+            <div class="character-card" data-category="shinigami" data-name="ryuk">
+                <img src="imgs/ryuk-death-note-shinigami-anime.jpg" alt="Ryuk" class="character-image">
+                <div class="character-info">
+                    <h3 class="character-name">Ryuk</h3>
+                    <p class="character-role">Shinigami / God of Death</p>
+                </div>
+            </div>
+
+            <!-- Misa Amane -->
+            <div class="character-card" data-category="human" data-name="misa">
+                <div class="shinigami-eyes">
+                    Misa Amane<br>
+                    <small>Lifespan: 6 years remaining</small>
+                </div>
+                <img src="imgs/misa-amane-death-note-anime-portrait.jpg" alt="Misa Amane" class="character-image">
+                <div class="character-info">
+                    <h3 class="character-name">Misa Amane</h3>
+                    <p class="character-role">Second Kira</p>
+                </div>
+            </div>
+
+            <!-- Near -->
+            <div class="character-card" data-category="human" data-name="near">
+                <div class="shinigami-eyes">
+                    Near / Nate River<br>
+                    <small>Lifespan: 31 years remaining</small>
+                </div>
+                <img src="imgs/near-death-note-white-hair-anime-character.jpg" alt="Near" class="character-image">
+                <div class="character-info">
+                    <h3 class="character-name">Near</h3>
+                    <p class="character-role">L's Successor</p>
+                </div>
+            </div>
+
+            <!-- Mello -->
+            <div class="character-card" data-category="human" data-name="mello">
+                <div class="shinigami-eyes">
+                    Mello / Mihael Keehl<br>
+                    <small>Lifespan: 8 years remaining</small>
+                </div>
+                <img src="imgs/mello-death-note-eating-chocolate.jpg" alt="Mello" class="character-image">
+                <div class="character-info">
+                    <h3 class="character-name">Mello</h3>
+                    <p class="character-role">L's Successor</p>
+                </div>
+            </div>
+
+            <!-- Rem -->
+            <div class="character-card" data-category="shinigami" data-name="rem">
+                <img src="imgs/rem-death-note-shinigami-anime.jpg" alt="Rem" class="character-image">
+                <div class="character-info">
+                    <h3 class="character-name">Rem</h3>
+                    <p class="character-role">Shinigami / Misa's Guardian</p>
+                </div>
+            </div>
+
+            <!-- Soichiro Yagami -->
+            <div class="character-card" data-category="taskforce" data-name="soichiro">
+                <div class="shinigami-eyes">
+                    Soichiro Yagami<br>
+                    <small>Lifespan: 11 years remaining</small>
+                </div>
+                <img src="imgs/soichiro-yagami-death-note-anime-portrait.jpg" alt="Soichiro Yagami" class="character-image">
+                <div class="character-info">
+                    <h3 class="character-name">Soichiro Yagami</h3>
+                    <p class="character-role">NPA Director / Light's Father</p>
+                </div>
+            </div>
+
+            <!-- Watari -->
+            <div class="character-card" data-category="taskforce" data-name="watari">
+                <img src="imgs/watari-death-note-anime-character-butler.jpg" alt="Watari" class="character-image">
+                <div class="character-info">
+                    <h3 class="character-name">Quillsh Wammy</h3>
+                    <p class="character-role">Watari / L's Guardian</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story">
+        <h2 class="section-title">Story Timeline</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">Chapter 1</span>
+                    <h3 class="timeline-title">The Discovery</h3>
+                    <p class="timeline-description">High school student Light Yagami picks up a mysterious notebook dropped by a Shinigami named Ryuk. The Death Note grants its user the power to kill anyone whose name is written in it.</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">Chapter 2-7</span>
+                    <h3 class="timeline-title">Kira's Reign Begins</h3>
+                    <p class="timeline-description">Light begins eliminating criminals, believing he is creating a utopian world without evil. The killings gain international attention, and he becomes known as "Kira."</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="chapter-date">Chapter 8-25</span>
+                    <h3 class="timeline-title">L vs Kira</h3>
+                    <p class="timeline-description">The world's greatest detective L identifies Light as the primary suspect. A thrilling cat-and-mouse game begins as L tries to prove Light is Kira while Light tries to discover L's true identity.</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">Chapter 26-58</span>
+                    <h3 class="timeline-title">Memory Loss & Second Kira</h3>
+                    <p class="timeline-description">Light loses his memory of the Death Note after being touched by Rem. Meanwhile, Misa Amane becomes the Second Kira and gives her Death Note to Light. The SPK and Near enter the picture.</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">Chapter 59-90</span>
+                    <h3 class="timeline-title">The Final Confrontation</h3>
+                    <p class="timeline-description">After a complex series of events, L dies while discovering Light's true identity. Years later, Near and Mello clash with Light in a final battle of wits and strategy.</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">Chapter 107</span>
+                    <h3 class="timeline-title">The Warehouse Finale</h3>
+                    <p class="timeline-description">In the dramatic conclusion, Light flees to an abandoned warehouse where Near has him cornered. After writing his own name in the Death Note to avoid capture, Light dies with his ambitions unfulfilled.</p>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules">
+        <h2 class="section-title">Death Note Rules</h2>
+
+        <div class="rules-container">
+            <div class="rule-book">
+                <!-- Page 1: Basic Rules -->
+                <div class="rule-page active" data-page="1">
+                    <h3 class="rule-category">Basic Rules</h3>
+                    <div class="rule-item">
+                        <span class="rule-number">1.</span>
+                        <span class="rule-text">The human whose name is written in this note shall die.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">2.</span>
+                        <span class="rule-text">This note will not take effect unless the writer has the person's face in their mind when writing their name. This is known as the "face time" rule.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">3.</span>
+                        <span class="rule-text">If the cause of death is written within the next 40 seconds of writing the person's name, it will take effect.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">4.</span>
+                        <span class="rule-text">The cause of death must be possible to achieve for the human in question.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">5.</span>
+                        <span class="rule-text">If the cause of death is not specified, the human will simply die of a heart attack.</span>
+                    </div>
+                </div>
+
+                <!-- Page 2: Time & Conditions -->
+                <div class="rule-page" data-page="2">
+                    <h3 class="rule-category">Time & Conditions</h3>
+                    <div class="rule-item">
+                        <span class="rule-number">6.</span>
+                        <span class="rule-text">The Death Note can affect humans regardless of when they would normally die (up to 23 days in the future by human calculation).</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">7.</span>
+                        <span class="rule-text">If the time of death is written within 40 seconds, it can be changed to any time within 23 days.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">8.</span>
+                        <span class="rule-text">If you write "die of accident" but the person would normally die of something else within 40 seconds, they will die as written.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">9.</span>
+                        <span class="rule-text">For deaths within 23 days, you can specify the time down to the second.</span>
+                    </div>
+                </div>
+
+                <!-- Page 3: Shinigami Rules -->
+                <div class="rule-page" data-page="3">
+                    <h3 class="rule-category">Shinigami Rules</h3>
+                    <div class="rule-item">
+                        <span class="rule-number">10.</span>
+                        <span class="rule-text">A Shinigami has the ability to see the remaining lifespan of humans. This is done by looking at their forehead.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">11.</span>
+                        <span class="rule-text">A Shinigami who loves a human can give up their remaining life to save that human.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">12.</span>
+                        <span class="rule-text">A Shinigami cannot be killed unless all human owners of Death Notes die.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">13.</span>
+                        <span class="rule-text">The owner of a Death Note must not typically have excessive contact with Shinigami, or they may suffer consequences.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">14.</span>
+                        <span class="rule-text">Shinigami eyes allow the user to see a person's name and remaining lifespan by looking at them.</span>
+                    </div>
+                </div>
+
+                <!-- Page 4: Ownership Rules -->
+                <div class="rule-page" data-page="4">
+                    <h3 class="rule-category">Ownership Rules</h3>
+                    <div class="rule-item">
+                        <span class="rule-number">15.</span>
+                        <span class="rule-text">The human who uses this note cannot go to either heaven or hell.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">16.</span>
+                        <span class="rule-text">The Death Note becomes effective once it touches the Human World.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">17.</span>
+                        <span class="rule-text">A person who owns a Death Note can pass it to another human, who then becomes the new owner.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">18.</span>
+                        <span class="rule-text">The owner of the Death Note can read the rules by touching the note to their forehead.</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-number">19.</span>
+                        <span class="rule-text">If the owner gives up ownership of the note, they will lose all memory of the Death Note after 480 hours.</span>
+                    </div>
+                </div>
+
+                <div class="rule-nav">
+                    <button id="prevRule">← Previous</button>
+                    <span id="rulePageIndicator">1 / 4</span>
+                    <button id="nextRule">Next →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shinigami Section -->
+    <section id="shinigami">
+        <h2 class="section-title">Shinigami</h2>
+
+        <div class="shinigami-grid">
+            <div class="shinigami-card">
+                <img src="imgs/ryuk-death-note-shinigami-anime.jpg" alt="Ryuk" class="shinigami-image">
+                <h3 class="shinigami-name">Ryuk</h3>
+                <p class="shinigami-title">The Bored Shinigami</p>
+                <p class="shinigami-description">Ryuk is a Shinigami who found the Death Note in the human world and dropped it out of boredom. He is fascinated by human behavior and follows Light Yagami throughout the series, becoming both an observer and participant in Kira's reign.</p>
+                <span class="shinigami-ability">Ability: Immortality, Flight, Shadow Manipulation</span>
+            </div>
+
+            <div class="shinigami-card">
+                <img src="imgs/rem-death-note-shinigami-anime.jpg" alt="Rem" class="shinigami-image">
+                <h3 class="shinigami-name">Rem</h3>
+                <p class="shinigami-title">The Loyal Shinigami</p>
+                <p class="shinigami-description">Rem is a female Shinigami who becomes attached to Misa Amane after she wins the Death Note through Light. She sacrifices herself to save Misa by killing L and Watari, demonstrating the power of Shinigami love.</p>
+                <span class="shinigami-ability">Ability: Shinigami Eyes, Love Sacrifice</span>
+            </div>
+
+            <div class="shinigami-card">
+                <img src="imgs/ryuk-shinigami-death-note-anime.jpg" alt="Sidoh" class="shinigami-image">
+                <h3 class="shinigami-name">Sidoh</h3>
+                <p class="shinigami-title">The Original Owner</p>
+                <p class="shinigami-description">Sidoh is the original owner of the Death Note that Ryuk dropped. He travels to the human world to retrieve it and encounters various characters throughout the series, often confused about the situation.</p>
+                <span class="shinigami-ability">Ability: Standard Shinigami Powers</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2 class="section-title">Gallery</h2>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="imgs/ryuk-shinigami-light-yagami-death-note.jpg" alt="Ryuk and Light">
+                <div class="gallery-overlay">
+                    <span class="gallery-icon">👁</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="imgs/death-note-notebook-prop-black-leather.jpg" alt="Death Note">
+                <div class="gallery-overlay">
+                    <span class="gallery-icon">📓</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="imgs/l-lawliet-death-note-anime-portrait.jpg" alt="L">
+                <div class="gallery-overlay">
+                    <span class="gallery-icon">🔍</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="imgs/misa-amane-death-note-anime-portrait.jpg" alt="Misa">
+                <div class="gallery-overlay">
+                    <span class="gallery-icon">💕</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="imgs/ryuk-death-note-shinigami-anime-character.jpg" alt="Ryuk Closeup">
+                <div class="gallery-overlay">
+                    <span class="gallery-icon">😈</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="imgs/near-death-note-white-hair-anime.jpg" alt="Near">
+                <div class="gallery-overlay">
+                    <span class="gallery-icon">🎭</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="imgs/mello-death-note-character-scar-illustration.jpg" alt="Mello">
+                <div class="gallery-overlay">
+                    <span class="gallery-icon">🍫</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="imgs/death-note-black-leather-notebook-prop-with-quill.jpg" alt="Death Note Set">
+                <div class="gallery-overlay">
+                    <span class="gallery-icon">✒️</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="easter-egg-section">
+            <h3 class="easter-egg-title">Write a Name</h3>
+            <p style="margin-bottom: 1rem; color: #888;">Try writing a name... if you dare.</p>
+            <input type="text" class="name-input" id="deathNoteInput" placeholder="Enter a name...">
+            <button class="submit-btn" id="submitName">Submit</button>
+            <div class="death-result" id="deathResult">
+                <h3>💀 HEART ATTACK 💀</h3>
+                <p>The name has been written. There is no turning back.</p>
+            </div>
+        </div>
+
+        <p class="footer-credits">
+            Death Note is created by Tsugumi Ohba and Takeshi Obata.<br>
+            This is a fan-made website for educational purposes.
+        </p>
+    </footer>
+
+    <!-- Character Modal -->
+    <div class="modal" id="characterModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <img src="" alt="" class="modal-image" id="modalImage">
+            <div class="modal-body">
+                <h2 class="modal-name" id="modalName"></h2>
+                <p class="modal-role" id="modalRole"></p>
+                <p class="modal-bio" id="modalBio"></p>
+                <div class="modal-stats">
+                    <div class="stat">
+                        <div class="stat-label">Intelligence</div>
+                        <div class="stat-value" id="statIntelligence"></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Power</div>
+                        <div class="stat-value" id="statPower"></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Influence</div>
+                        <div class="stat-value" id="statInfluence"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Apple Easter Egg -->
+    <div class="hidden-apple" id="hiddenApple" style="top: 20%; right: 10%;">🍎</div>
+
+    <script>
+        // Character Data
+        const characterData = {
+            light: {
+                name: 'Light Yagami',
+                role: 'Kira / Main Protagonist',
+                image: 'imgs/light-yagami-death-note-anime-portrait.jpg',
+                bio: 'Light Yagami is a brilliant high school student who discovers the Death Note and begins using it to eliminate criminals, believing he can create a perfect world. His descent into megalomania and his psychological battle with L form the core of the series.',
+                intelligence: '98',
+                power: '85',
+                influence: '99'
+            },
+            l: {
+                name: 'L Lawliet',
+                role: 'World\'s Greatest Detective',
+                image: 'imgs/l_lawliet_death_note_anime_character_portrait.jpg',
+                bio: 'L is the world\'s greatest detective who takes on the Kira case. He is highly intelligent, analytical, and communicates through unusual methods. His unique sitting position and obsession with sweets are well-known characteristics.',
+                intelligence: '100',
+                power: '60',
+                influence: '95'
+            },
+            ryuk: {
+                name: 'Ryuk',
+                role: 'Shinigami / God of Death',
+                image: 'imgs/ryuk-death-note-shinigami-anime.jpg',
+                bio: 'Ryuk is a Shinigami who dropped his Death Note out of boredom in the human world. He is intrigued by Light\'s Kira activities and serves as an observer throughout the series, often providing dark commentary.',
+                intelligence: '90',
+                power: '100',
+                influence: '75'
+            },
+            misa: {
+                name: 'Misa Amane',
+                role: 'Second Kira',
+                image: 'imgs/misa-amane-death-note-anime-portrait.jpg',
+                bio: 'Misa Amane is a famous model who becomes the Second Kira after obtaining a Death Note. She is deeply in love with Light and willing to do anything for him, including sacrificing her lifespan to gain Shinigami eyes.',
+                intelligence: '70',
+                power: '75',
+                influence: '80'
+            },
+            near: {
+                name: 'Near / Nate River',
+                role: 'L\'s Successor',
+                image: 'imgs/near-death-note-white-hair-anime-character.jpg',
+                bio: 'Near is raised at Wammy\'s House and becomes one of L\'s potential successors. He takes over the Kira investigation after L\'s death and eventually brings Light to justice through his brilliant deductive reasoning.',
+                intelligence: '98',
+                power: '65',
+                influence: '90'
+            },
+            mello: {
+                name: 'Mello / Mihael Keehl',
+                role: 'L\'s Successor',
+                image: 'imgs/mello-death-note-eating-chocolate.jpg',
+                bio: 'Mello is another successor of L who takes a different approach to catching Kira. He works with the mafia and uses more aggressive methods. His signature is his love of chocolate and his distinctive scar.',
+                intelligence: '95',
+                power: '80',
+                influence: '85'
+            },
+            rem: {
+                name: 'Rem',
+                role: 'Shinigami / Misa\'s Guardian',
+                image: 'imgs/rem-death-note-shinigami-anime.jpg',
+                bio: 'Rem is a female Shinigami who gives her Death Note to Misa. She becomes protective of Misa and eventually sacrifices herself to save her by killing L and Watari, demonstrating the power of Shinigami love.',
+                intelligence: '85',
+                power: '95',
+                influence: '60'
+            },
+            soichiro: {
+                name: 'Soichiro Yagami',
+                role: 'NPA Director / Light\'s Father',
+                image: 'imgs/soichiro-yagami-death-note-anime-portrait.jpg',
+                bio: 'Soichiro Yagami is the head of the NPA and leader of the Kira investigation task force. He is Light\'s father and struggles with the moral implications of his son being Kira. He sacrifices his life to protect the Death Note.',
+                intelligence: '88',
+                power: '70',
+                influence: '85'
+            },
+            watari: {
+                name: 'Quillsh Wammy',
+                role: 'Watari / L\'s Guardian',
+                image: 'imgs/watari-death-note-anime-character-butler.jpg',
+                bio: 'Watari is L\'s guardian and assistant, providing support in all aspects of the investigation. He runs Wammy\'s House, an orphanage for gifted children who become L\'s potential successors. He is killed by Rem.',
+                intelligence: '92',
+                power: '55',
+                influence: '80'
+            }
+        };
+
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hide');
+            }, 2000);
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Character Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const characterCards = document.querySelectorAll('.character-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                characterCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Character Modal
+        const modal = document.getElementById('characterModal');
+        const modalClose = document.getElementById('modalClose');
+
+        characterCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const charName = card.dataset.name;
+                const data = characterData[charName];
+
+                if (data) {
+                    document.getElementById('modalImage').src = data.image;
+                    document.getElementById('modalName').textContent = data.name;
+                    document.getElementById('modalRole').textContent = data.role;
+                    document.getElementById('modalBio').textContent = data.bio;
+                    document.getElementById('statIntelligence').textContent = data.intelligence;
+                    document.getElementById('statPower').textContent = data.power;
+                    document.getElementById('statInfluence').textContent = data.influence;
+
+                    modal.classList.add('show');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Rules Navigation
+        const rulePages = document.querySelectorAll('.rule-page');
+        const prevRuleBtn = document.getElementById('prevRule');
+        const nextRuleBtn = document.getElementById('nextRule');
+        const pageIndicator = document.getElementById('rulePageIndicator');
+        let currentPage = 1;
+        const totalPages = rulePages.length;
+
+        function showPage(page) {
+            rulePages.forEach(p => p.classList.remove('active'));
+            rulePages[page - 1].classList.add('active');
+            pageIndicator.textContent = `${page} / ${totalPages}`;
+        }
+
+        prevRuleBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        });
+
+        nextRuleBtn.addEventListener('click', () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        });
+
+        // Easter Egg - Name Writing
+        const deathInput = document.getElementById('deathNoteInput');
+        const submitBtn = document.getElementById('submitName');
+        const deathResult = document.getElementById('deathResult');
+
+        submitBtn.addEventListener('click', () => {
+            const name = deathInput.value.trim();
+            if (name) {
+                deathResult.classList.add('show');
+                deathInput.value = '';
+
+                // Reset after animation
+                setTimeout(() => {
+                    deathResult.classList.remove('show');
+                }, 5000);
+            }
+        });
+
+        // Hidden Apple Easter Egg
+        const hiddenApple = document.getElementById('hiddenApple');
+
+        // Randomly show the apple
+        setInterval(() => {
+            const showApple = Math.random() < 0.3;
+            if (showApple) {
+                hiddenApple.classList.add('show');
+                setTimeout(() => {
+                    hiddenApple.classList.remove('show');
+                }, 3000);
+            }
+        }, 10000);
+
+        hiddenApple.addEventListener('click', () => {
+            // Ryuk laugh effect could go here
+            alert('Ryuk says: "Interesting... someone found my apple!" 🍎👀');
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Falling Apple Animation on Hero
+        function createFallingApple() {
+            const hero = document.getElementById('hero');
+            const apple = document.createElement('div');
+            apple.className = 'falling-apple';
+            apple.textContent = '🍎';
+            apple.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+            apple.style.animationDuration = (2 + Math.random() * 2) + 's';
+            hero.appendChild(apple);
+
+            setTimeout(() => {
+                apple.remove();
+            }, 4000);
+        }
+
+        // Trigger falling apple occasionally
+        setInterval(() => {
+            if (document.getElementById('hero').offsetParent !== null) {
+                createFallingApple();
+            }
+        }, 8000);
+
+        // Initial apple
+        setTimeout(createFallingApple, 2000);
+    </script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+</body>
+</html>
